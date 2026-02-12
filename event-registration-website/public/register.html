@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Register - CampusEvents</title>
+  <meta name="description" content="Register for a campus event. Fill in your details and secure your spot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container">
+        <a href="/" class="nav-brand">
+          <span class="brand-icon" aria-hidden="true">CE</span>
+          CampusEvents
+        </a>
+        <button class="mobile-toggle" aria-label="Toggle menu" onclick="toggleNav()">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Events</a></li>
+          <li><a href="/register" class="active">Register</a></li>
+          <li><a href="/admin">Admin</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <section class="form-page">
+        <div class="container">
+          <div class="form-container">
+
+            <div class="form-header">
+              <h1>Event Registration</h1>
+              <p>Fill in your details below to reserve your spot.</p>
+            </div>
+
+            <!-- Event Preview (populated by JS if eventId in URL) -->
+            <div id="eventPreview" class="event-preview" style="display:none;">
+              <img id="previewImg" src="" alt="Event preview" />
+              <div class="event-preview-info">
+                <h4 id="previewTitle"></h4>
+                <span id="previewMeta"></span>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div id="formError" class="form-error" role="alert"></div>
+
+              <form id="registrationForm" novalidate>
+                <input type="hidden" id="eventId" name="eventId" />
+
+                <div class="form-group">
+                  <label for="eventSelect">Select Event</label>
+                  <select id="eventSelect" name="eventId" required>
+                    <option value="">-- Choose an event --</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john@college.edu" required />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" name="department" required>
+                      <option value="">-- Select --</option>
+                      <option value="Computer Science">Computer Science</option>
+                      <option value="Electronics">Electronics</option>
+                      <option value="Mechanical">Mechanical</option>
+                      <option value="Civil">Civil</option>
+                      <option value="Business">Business</option>
+                      <option value="Arts">Arts</option>
+                      <option value="Science">Science</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="year">Year of Study</label>
+                  <select id="year" name="year" required>
+                    <option value="">-- Select --</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="Post Graduate">Post Graduate</option>
+                    <option value="Faculty">Faculty</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%" id="submitBtn">
+                  Register Now
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>2026 CampusEvents. Built for students, by students.</p>
+        <ul class="footer-links">
+          <li><a href="/">Events</a></li>
+          <li><a href="/register">Register</a></li>
+          <li><a href="/admin">Admin</a></li>
+        </ul>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initRegisterPage);
+  </script>
+</body>
+</html>

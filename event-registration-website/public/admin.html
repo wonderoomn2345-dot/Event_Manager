@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Admin Dashboard - CampusEvents</title>
+  <meta name="description" content="View and manage all event registrations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container">
+        <a href="/" class="nav-brand">
+          <span class="brand-icon" aria-hidden="true">CE</span>
+          CampusEvents
+        </a>
+        <button class="mobile-toggle" aria-label="Toggle menu" onclick="toggleNav()">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Events</a></li>
+          <li><a href="/register">Register</a></li>
+          <li><a href="/admin" class="active">Admin</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section">
+        <div class="container">
+
+          <div class="admin-header">
+            <div>
+              <h2>Admin Dashboard</h2>
+              <p style="color: var(--text-secondary); margin-top: 4px;">Manage registrations across all events.</p>
+            </div>
+            <a href="/register" class="btn btn-primary btn-sm">+ New Registration</a>
+          </div>
+
+          <!-- Stats -->
+          <div class="admin-stats" id="adminStats">
+            <div class="stat-card">
+              <div class="stat-label">Total Events</div>
+              <div class="stat-value" id="statEvents">--</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Registrations</div>
+              <div class="stat-value accent" id="statRegistrations">--</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Capacity</div>
+              <div class="stat-value" id="statCapacity">--</div>
+            </div>
+          </div>
+
+          <!-- Registrations Table -->
+          <div class="table-wrapper">
+            <div class="table-toolbar">
+              <input type="text" id="searchInput" placeholder="Search registrations..." aria-label="Search registrations" oninput="filterRegistrations()" />
+              <button class="btn btn-secondary btn-sm" onclick="refreshAdmin()">Refresh</button>
+            </div>
+
+            <div id="tableContent">
+              <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading registrations...</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>2026 CampusEvents. Built for students, by students.</p>
+        <ul class="footer-links">
+          <li><a href="/">Events</a></li>
+          <li><a href="/register">Register</a></li>
+          <li><a href="/admin">Admin</a></li>
+        </ul>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', loadAdmin);
+  </script>
+</body>
+</html>

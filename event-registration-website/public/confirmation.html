@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Registration Confirmed - CampusEvents</title>
+  <meta name="description" content="Your event registration has been confirmed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container">
+        <a href="/" class="nav-brand">
+          <span class="brand-icon" aria-hidden="true">CE</span>
+          CampusEvents
+        </a>
+        <button class="mobile-toggle" aria-label="Toggle menu" onclick="toggleNav()">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/">Events</a></li>
+          <li><a href="/register">Register</a></li>
+          <li><a href="/admin">Admin</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <section class="confirmation-page">
+        <div class="container">
+          <div class="confirmation-card">
+
+            <div class="confirmation-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+
+            <h1>You're Registered!</h1>
+            <p>Your spot has been reserved. Check your details below.</p>
+
+            <div class="confirmation-details" id="confirmationDetails">
+              <!-- Populated by JS -->
+              <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading details...</p>
+              </div>
+            </div>
+
+            <div class="confirmation-actions">
+              <a href="/" class="btn btn-primary">Browse More Events</a>
+              <a href="/register" class="btn btn-secondary">Register Another</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>2026 CampusEvents. Built for students, by students.</p>
+        <ul class="footer-links">
+          <li><a href="/">Events</a></li>
+          <li><a href="/register">Register</a></li>
+          <li><a href="/admin">Admin</a></li>
+        </ul>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', loadConfirmation);
+  </script>
+</body>
+</html>
